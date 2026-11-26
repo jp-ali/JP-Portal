@@ -1,3 +1,4 @@
+import { companyHex, companyToneRgb, companyInkRgb, companyTextHex } from './companyTheme.js';
 import { assertExportsAllowed } from './companyBranding.js';
 import { companyName } from './companyBranding.js';
 import { ensureExcelReady } from "./excelLoader.js";
@@ -26,16 +27,16 @@ export async function exportNewsPDF(title, rows) {
     head: [headings],
     body: rows.map((row) => headings.map((heading) => String(row[heading] ?? ""))),
     theme: "grid",
-    headStyles: { fillColor: [122, 15, 43], textColor: 255, fontStyle: "bold", halign: "center" },
-    alternateRowStyles: { fillColor: [252, 247, 248] },
+    headStyles: { fillColor: companyToneRgb('7a0f2b'), textColor: companyInkRgb(), fontStyle: "bold", halign: "center" },
+    alternateRowStyles: { fillColor: companyToneRgb('fcf7f8') },
     styles: { fontSize: 8, cellPadding: 6, overflow: "linebreak", valign: "top", halign: "center" },
     margin: { left: 22, right: 22, top: 82, bottom: 44 },
     didDrawPage: ({ pageNumber }) => {
       const height = pdf.internal.pageSize.getHeight();
-      pdf.setFillColor(122, 15, 43);
+      pdf.setFillColor(...companyToneRgb('7a0f2b'));
       pdf.rect(0, 0, width, 68, "F");
       pdf.rect(0, height - 31, width, 31, "F");
-      pdf.setTextColor(255, 255, 255);
+      pdf.setTextColor(...companyInkRgb());
       pdf.setFont("helvetica", "bold");
       pdf.setFontSize(17);
       pdf.text(companyName().toUpperCase(), width / 2, 26, { align: "center" });

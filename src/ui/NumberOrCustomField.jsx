@@ -5,7 +5,7 @@ export default function NumberOrCustomField({ label, value, onChange, values, in
   useEffect(() => { setCustom(false); }, [resetKey]);
   const customMode = custom || (value && !values.includes(String(value)));
   return <div>
-    <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#5c484e", marginBottom: "6px" }}>{label}</label>
+    <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "var(--company-color-5c484e,#5c484e)", marginBottom: "6px" }}>{label}</label>
     <select value={customMode ? "custom" : value} required={required} onChange={(event) => {
       if (event.target.value === "custom") { setCustom(true); onChange(""); }
       else { setCustom(false); onChange(event.target.value); }

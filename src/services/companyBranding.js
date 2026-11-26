@@ -1,4 +1,5 @@
 import { DEFAULT_COMPANY, DEFAULT_FEATURES } from '../../shared/company.js';
+import { applyCompanyTheme } from './companyTheme.js';
 
 export function companySlugFromPath(path = globalThis.location?.pathname || '/') {
   return /^\/company\/([a-z][a-z0-9-]{1,47})(?:\/|$)/.exec(path)?.[1] || '';
@@ -36,9 +37,9 @@ export const companyStorage = {
 };
 export function setCompanyBranding(value) {
   company = { ...value, features: { ...DEFAULT_FEATURES, ...value.features } };
+  applyCompanyTheme(company.primaryColor);
   if (globalThis.document) {
     document.title = `${company.name} | School Visit Portal`;
-    document.documentElement.style.setProperty('--company-primary', company.primaryColor);
     document.documentElement.dataset.company = company.id;
     document.documentElement.dataset.noExports = String(!featureEnabled('exports'));
     const manifest = document.querySelector('link[rel="manifest"]');

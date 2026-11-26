@@ -1,3 +1,4 @@
+import { companyHex, companyToneRgb, companyInkRgb, companyTextHex } from './companyTheme.js';
 import { companyName } from './companyBranding.js';
 // One layout for the portal's spreadsheet reports: centered report banner,
 // clear headings, and merged repeated person/date values in consecutive rows.
@@ -29,7 +30,7 @@ export function mergedReportSheet(XLSX, data, title) {
     if (address.startsWith("!")) continue;
     sheet[address].s = { ...sheet[address].s, alignment: { horizontal: "center", vertical: "top", wrapText: true } };
   }
-  for (const address of ["A1", "A2"]) if (sheet[address]) sheet[address].s.font = { bold: true, color: { rgb: "7A0F2B" } };
+  for (const address of ["A1", "A2"]) if (sheet[address]) sheet[address].s.font = { bold: true, color: { rgb: companyHex() } };
   return sheet;
 }
 

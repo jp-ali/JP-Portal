@@ -30,14 +30,14 @@ export default function CustomReportTable({ report, columns, rows, marketersList
       person.total += 1;
     });
     const people = [...groups.values()];
-    const th = { padding: "9px 7px", border: "1px solid #ddcbd0", background: "#7a0f2b", color: "#fff", fontSize: "10px", fontWeight: 800, textAlign: "center", verticalAlign: "middle", whiteSpace: "nowrap" };
-    const td = { padding: "8px 7px", border: "1px solid #eadde1", color: "#3f3035", fontSize: "10.5px", textAlign: "center", verticalAlign: "middle" };
+    const th = { padding: "9px 7px", border: "1px solid var(--company-color-ddcbd0,#ddcbd0)", background: "var(--company-color-7a0f2b,#7a0f2b)", color: "#fff", fontSize: "10px", fontWeight: 800, textAlign: "center", verticalAlign: "middle", whiteSpace: "nowrap" };
+    const td = { padding: "8px 7px", border: "1px solid var(--company-color-eadde1,#eadde1)", color: "var(--company-color-3f3035,#3f3035)", fontSize: "10.5px", textAlign: "center", verticalAlign: "middle" };
     const displayColumn = (row, column) => {
       const value = rowValue(row, column, report);
       if (column.type === "text" && isPhoneColumn(column)) return phoneHref(value) ? <a className="verification-call-link" href={phoneHref(value)} title={`Call ${value}`}>☎ {value}</a> : "—";
       return value || "—";
     };
-    return <div className="table-scroll other-report-verification-wrap" style={{ overflowX: "auto", border: "1px solid #e4d7da", borderRadius: "12px", background: "#fff" }}>
+    return <div className="table-scroll other-report-verification-wrap" style={{ overflowX: "auto", border: "1px solid var(--company-color-e4d7da,#e4d7da)", borderRadius: "12px", background: "#fff" }}>
       <table className="other-report-table other-report-verification-table" style={{ width: "100%", minWidth: "1100px", borderCollapse: "collapse", background: "#fff", fontSize: "11px" }}>
         <thead><tr>{["Sr.", "Marketer Name", "Date", "Sr#", ...detailColumns.map((column) => column.type === "remarks" ? "Report Remarks" : column.label), ...(!hasNumberColumn ? ["Number"] : []), "Remarks"].map((heading, index) => <th key={`${heading}-${index}`} style={th}>{heading}</th>)}</tr></thead>
         <tbody>{people.flatMap((person, personIndex) => {
@@ -46,9 +46,9 @@ export default function CustomReportTable({ report, columns, rows, marketersList
           return [...person.dates.entries()].flatMap(([date, entries]) => entries.map((row, itemIndex) => {
             const showPerson = !personWritten;
             if (showPerson) personWritten = true;
-            return <tr key={row.id} style={{ background: itemIndex % 2 ? "#fffafb" : "#fff" }}>
-              {showPerson && <><td rowSpan={person.total} style={{ ...td, fontWeight: 800, background: "#fbf5f7", verticalAlign: "top", paddingTop: "10px" }}>{personIndex + 1}</td><td rowSpan={person.total} style={{ ...td, fontWeight: 800, background: "#fbf5f7", verticalAlign: "top", paddingTop: "10px" }}>{person.name}</td></>}
-              {itemIndex === 0 && <td rowSpan={entries.length} style={{ ...td, fontWeight: 700, background: "#fbf5f7", verticalAlign: "top", paddingTop: "10px" }}>{formatActionPlanDate(date)}</td>}
+            return <tr key={row.id} style={{ background: itemIndex % 2 ? "var(--company-color-fffafb,#fffafb)" : "#fff" }}>
+              {showPerson && <><td rowSpan={person.total} style={{ ...td, fontWeight: 800, background: "var(--company-color-fbf5f7,#fbf5f7)", verticalAlign: "top", paddingTop: "10px" }}>{personIndex + 1}</td><td rowSpan={person.total} style={{ ...td, fontWeight: 800, background: "var(--company-color-fbf5f7,#fbf5f7)", verticalAlign: "top", paddingTop: "10px" }}>{person.name}</td></>}
+              {itemIndex === 0 && <td rowSpan={entries.length} style={{ ...td, fontWeight: 700, background: "var(--company-color-fbf5f7,#fbf5f7)", verticalAlign: "top", paddingTop: "10px" }}>{formatActionPlanDate(date)}</td>}
               <td style={td}>{++personSerial}</td>
               {detailColumns.map((column) => <td key={column.key} style={td}>{displayColumn(row, column)}</td>)}
               {!hasNumberColumn && <td style={td}>{numberField(row, "verificationNumber", row.verificationNumber, "Number")}</td>}

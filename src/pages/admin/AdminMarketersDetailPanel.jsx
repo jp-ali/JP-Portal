@@ -61,15 +61,15 @@ export default function AdminMarketersDetailPanel() {
   return (<div className={reportViewClass("marketers-detail")}>
               {renderExpandedReportChrome("marketers-detail")}
               <div className="report-normal-toolbar" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "14px", flexWrap: "wrap" }}>
-                <button 
+                <button
 onClick={() => {
 if (selectedMarketerDetailBox) {
 setSelectedMarketerDetailBox(null);
 } else {
 setAdminView("home");
 }
-}} 
-style={{ padding: "8px 14px", background: "linear-gradient(135deg,#6f0b24,#86132f)", color: "white", border: "none", borderRadius: "10px", fontWeight: "600", cursor: "pointer", fontSize: "13px" }}
+}}
+style={{ padding: "8px 14px", background: "linear-gradient(135deg,var(--company-color-6f0b24,#6f0b24),var(--company-color-86132f,#86132f))", color: "white", border: "none", borderRadius: "10px", fontWeight: "600", cursor: "pointer", fontSize: "13px" }}
 >
                   ← Back
                 </button>
@@ -92,7 +92,7 @@ const selected = visible[0];
 const safeName = String(selected?.name || "All_Marketers").replace(/[^a-z0-9_-]+/gi, "_");
 downloadMarketersPDF(visible, selectedMarketerDetailBox ? `${safeName}_Marketer_Details` : "All_Marketers_Details", citiesList);
 }}
-style={{ padding: "6px 12px", background: "linear-gradient(135deg,#6f0b24,#86132f)", color: "white", border: "none", borderRadius: "8px", fontWeight: "600", fontSize: "12px", cursor: "pointer" }}
+style={{ padding: "6px 12px", background: "linear-gradient(135deg,var(--company-color-6f0b24,#6f0b24),var(--company-color-86132f,#86132f))", color: "white", border: "none", borderRadius: "8px", fontWeight: "600", fontSize: "12px", cursor: "pointer" }}
 >
                     📄 PDF
                   </button>
@@ -102,14 +102,14 @@ style={{ padding: "6px 12px", background: "linear-gradient(135deg,#6f0b24,#86132
               <div style={cardStyle}>
                 {!selectedMarketerDetailBox ? (
 <>
-                    <h3 style={{ marginTop: 0, color: "#3b2329", fontSize: "17px", marginBottom: "12px" }}><span style={{display:"inline-flex",verticalAlign:"middle",marginRight:"7px"}}>{renderMarketerPersonIcon(20, true)}</span>Active Marketers Details</h3>
+                    <h3 style={{ marginTop: 0, color: "var(--company-color-3b2329,#3b2329)", fontSize: "17px", marginBottom: "12px" }}><span style={{display:"inline-flex",verticalAlign:"middle",marginRight:"7px"}}>{renderMarketerPersonIcon(20, true)}</span>Active Marketers Details</h3>
                     <div className="marketer-detail-filters">
                       <div className="marketer-detail-search-group"><label className="marketer-detail-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search marketer by name or email..." value={marketerSearch} onChange={(event) => setMarketerSearch(event.target.value)} aria-label="Search marketers" /></label><button type="button" className="marketer-detail-refresh" onClick={refresh} disabled={refreshing} aria-label="Refresh marketers" title="Refresh marketers">↻</button></div>
                       <MarketerMultiSelect marketers={marketersList} selected={selectedMarketerIds} onChange={setSelectedMarketerIds} inputStyle={inputStyle} valueKey="id" emptyLabel="All Marketers" height={42} />
                       <MarketerMultiSelect marketers={cityOptions} selected={selectedCityKeys} onChange={setSelectedCityKeys} inputStyle={inputStyle} valueKey="id" emptyLabel="All Cities" itemLabel="City" pluralLabel="Cities" height={42} />
                     </div>
                     {filteredMarketers.length === 0 ? (
-<p style={{ color: "#78686d", fontSize: "14px" }}>No marketers found.</p>
+<p style={{ color: "var(--company-color-78686d,#78686d)", fontSize: "14px" }}>No marketers found.</p>
 ) : (
 <div className="marketer-detail-grid">
                           {filteredMarketers.map((m) => <MarketerDetailListCard key={m.id} marketer={m} citiesList={citiesList} onView={() => setSelectedMarketerDetailBox(m.id)} onEdit={() => handleEditMarketer(m)} onDelete={() => handleDeleteMarketer(m)} />)}
@@ -119,7 +119,7 @@ style={{ padding: "6px 12px", background: "linear-gradient(135deg,#6f0b24,#86132
 ) : (
 (() => {
 const m = marketersList.find(item => item.id === selectedMarketerDetailBox);
-if (!m) return <p style={{ color: "#78686d" }}>Marketer details not found.</p>;
+if (!m) return <p style={{ color: "var(--company-color-78686d,#78686d)" }}>Marketer details not found.</p>;
 return <div className="marketer-profile">
   <div className="marketer-profile-main">
     <aside className="marketer-profile-side">

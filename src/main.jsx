@@ -15,7 +15,7 @@ if (isStaticPagesHost && livePortalUrl && navigator.onLine) {
   destination.search = window.location.search
   window.location.replace(destination.href)
 } else if (isStaticPagesHost) {
-  document.getElementById('root').innerHTML = '<main style="max-width:34rem;margin:12vh auto;padding:2rem;font:16px system-ui;color:#3b2329"><h1>Portal server is not available here</h1><p>This GitHub Pages address hosts the frontend only. Open the live portal URL to sign in.</p></main>'
+  document.getElementById('root').innerHTML = '<main style="max-width:34rem;margin:12vh auto;padding:2rem;font:16px system-ui;color:var(--company-color-3b2329,#3b2329)"><h1>Portal server is not available here</h1><p>This GitHub Pages address hosts the frontend only. Open the live portal URL to sign in.</p></main>'
 } else {
   installIosPullToRefresh()
   const root = ReactDOM.createRoot(document.getElementById('root'))
@@ -32,7 +32,7 @@ if (isStaticPagesHost && livePortalUrl && navigator.onLine) {
     } catch (error) {
       if (await recoverModuleLoad(error)) return
       const moduleFailed = isModuleLoadError(error)
-      root.render(<main style={{ maxWidth: 550, margin: '12vh auto', padding: 32, fontFamily: 'system-ui', textAlign: 'center', color: '#442c36' }}><h2>Portal could not finish loading</h2><p>{moduleFailed ? 'Check your connection, then reload to open the latest portal.' : error.message}</p><button style={{ background: '#800e2d', color: 'white', padding: '12px 24px', border: 0, borderRadius: 8, cursor: 'pointer' }} onClick={() => moduleFailed ? location.replace(freshPortalUrl()) : boot()}>{moduleFailed ? 'Reload portal' : 'Retry'}</button></main>)
+      root.render(<main style={{ maxWidth: 550, margin: '12vh auto', padding: 32, fontFamily: 'system-ui', textAlign: 'center', color: 'var(--company-color-442c36,#442c36)' }}><h2>Portal could not finish loading</h2><p>{moduleFailed ? 'Check your connection, then reload to open the latest portal.' : error.message}</p><button style={{ background: 'var(--company-color-800e2d,#800e2d)', color: 'white', padding: '12px 24px', border: 0, borderRadius: 8, cursor: 'pointer' }} onClick={() => moduleFailed ? location.replace(freshPortalUrl()) : boot()}>{moduleFailed ? 'Reload portal' : 'Retry'}</button></main>)
     }
   }
   boot()

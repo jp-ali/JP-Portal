@@ -8,6 +8,14 @@
 .portal-shell .portal-dashboard-hero,.portal-shell .portal-dashboard-group{border-color:color-mix(in srgb,var(--company-primary) 18%,white)}
 .portal-shell .trainer-back,.portal-shell .trainer-refresh,.portal-shell .trainer-primary,.portal-shell .report-expanded-pdf,.portal-shell .report-expanded-excel{background:var(--company-primary)!important}
 .portal-shell .portal-sidebar-footer button{background:color-mix(in srgb,var(--company-primary) 75%,white)!important}
-.company-login-placeholder{height:100%;min-height:500px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:50px;color:var(--company-primary);background:#fbf6f8;text-align:center}
+.company-login-placeholder{height:100%;min-height:500px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:50px;color:var(--company-primary);background:var(--company-color-fbf6f8,#fbf6f8);text-align:center}
 .company-login-placeholder h2{font-size:42px;margin:20px 0}.company-login-placeholder p{font-size:18px}
 html[data-no-exports="true"] button[data-export],html[data-no-exports="true"] .company-export-hidden{display:none!important}
+
+/* Decorative accents follow the company, including formerly multicolour cards. */
+.portal-shell .portal-stat-icon,.portal-shell .portal-dashboard-link-icon{color:var(--company-primary)!important;background:color-mix(in srgb,var(--company-primary) 12%,white)!important}
+.portal-shell .portal-imprints strong:nth-child(n){color:var(--company-primary);border-color:color-mix(in srgb,var(--company-primary) 28%,white);background:linear-gradient(160deg,white,color-mix(in srgb,var(--company-primary) 14%,white))}
+.portal-shell .portal-imprints strong{border-left-color:var(--company-primary)}
+.portal-shell .trainer-phone-camera,.portal-shell .trainer-camera-actions button:first-child,.portal-shell .other-reports-btn.excel,.monthly-attendance-export--excel{background:var(--company-primary)!important;color:var(--company-on-primary,#fff)!important}
+.monthly-attendance-box{border-top-color:var(--company-primary)}
+.login-submit,.portal-shell .trainer-primary,.portal-shell .report-expanded-pdf,.portal-shell .report-expanded-excel{color:var(--company-on-primary,#fff)!important}

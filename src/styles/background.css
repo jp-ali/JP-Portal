@@ -8,7 +8,7 @@
         .fw4{right:9px;top:39%;font-size:27px;color:#b91c1c;animation:wordFloatA 4.2s ease-in-out infinite;}
         .fw5{left:9px;top:52%;font-size:24px;color:#15803d;animation:wordFloatA 5.1s ease-in-out infinite;}
         .fw6{right:8px;top:60%;font-size:24px;color:#ca8a04;animation:wordFloatB 4.4s ease-in-out infinite;}
-        .fw7{left:10px;top:72%;font-size:25px;color:#e11d48;animation:wordFloatB 4.8s ease-in-out infinite;}
+        .fw7{left:10px;top:72%;font-size:25px;color:var(--company-color-e11d48,#e11d48);animation:wordFloatB 4.8s ease-in-out infinite;}
         .fw8{right:8px;top:80%;font-size:23px;color:#22c55e;animation:wordFloatA 5.3s ease-in-out infinite;}
         .fw9{left:10px;top:89%;font-size:22px;color:#f59e0b;animation:wordFloatA 4.6s ease-in-out infinite;}
         .fw10{right:8px;top:92%;font-size:22px;color:#dc2626;animation:wordFloatB 5.4s ease-in-out infinite;}

@@ -12,7 +12,7 @@ boxSizing: "border-box",
 display: "flex",
 flexDirection: "column",
 justifyContent: "space-between",
-color: "#3b2329",
+color: "var(--company-color-3b2329,#3b2329)",
 position: "relative",
 overflowX: "hidden"
 };
@@ -28,9 +28,9 @@ background: "rgba(255,255,255,0.97)",
 backdropFilter: "blur(8px)",
 padding: "clamp(14px, 2.2vw, 20px)",
 borderRadius: "clamp(12px, 1.8vw, 16px)",
-boxShadow: "0 10px 28px rgba(72, 35, 44, 0.12)",
+boxShadow: "0 10px 28px var(--company-color-48232c1f,rgba(72, 35, 44, 0.12))",
 marginBottom: "16px",
-border: "1px solid rgba(122,15,43,.18)",
+border: "1px solid var(--company-color-7a0f2b2e,rgba(122,15,43,.18))",
 transition: "all 0.3s ease"
 };
 export const inputStyle = {
@@ -39,29 +39,29 @@ fontSize: "15px",
 width: "100%",
 boxSizing: "border-box",
 borderRadius: "12px",
-border: "1px solid rgba(123,16,43,.24)",
+border: "1px solid var(--company-color-7b102b3d,rgba(123,16,43,.24))",
 outline: "none",
 backgroundColor: "#fffdfd",
-color: "#3b2329",
+color: "var(--company-color-3b2329,#3b2329)",
 transition: "all 0.2s ease"
 };
 export const btnPrimary = {
 padding: "14px",
-background: "linear-gradient(135deg, #740d28 0%, #981b3c 100%)",
-color: "#ffffff",
+background: "linear-gradient(135deg, var(--company-color-740d28,#740d28) 0%, var(--company-color-981b3c,#981b3c) 100%)",
+color: "var(--company-on-primary,#ffffff)",
 border: "none",
 fontSize: "16px",
 fontWeight: "600",
 borderRadius: "12px",
 cursor: "pointer",
-boxShadow: "0 6px 18px rgba(116,13,40,.22)",
+boxShadow: "0 6px 18px var(--company-color-740d2838,rgba(116,13,40,.22))",
 width: "100%",
 transition: "transform 0.2s ease, box-shadow 0.2s ease"
 };
 export const footerStyle = {
 textAlign: "center",
 padding: "16px 0 8px 0",
-color: "#78686d",
+color: "var(--company-color-78686d,#78686d)",
 fontSize: "13px",
 fontWeight: "500",
 letterSpacing: "0.5px",
@@ -82,13 +82,13 @@ export const renderRedSkeleton = () => (
     </div>
 );
 export const renderBrandingStrip = (onMobileMenuOpen = null, mobileMenuOpen = false) => (
-<div className="app-branding-strip" style={{ 
-background: "linear-gradient(135deg, #650b20 0%, #86172f 50%, #1e293b 100%)", 
-padding: "22px 24px", 
-borderRadius: "16px", 
-marginBottom: "16px", 
-boxShadow: "0 8px 22px rgba(89,45,56,.10)", 
-border: "1px solid rgba(127,16,43,.20)",
+<div className="app-branding-strip" style={{
+background: "linear-gradient(135deg, var(--company-color-650b20,#650b20) 0%, var(--company-color-86172f,#86172f) 50%, #1e293b 100%)",
+padding: "22px 24px",
+borderRadius: "16px",
+marginBottom: "16px",
+boxShadow: "0 8px 22px var(--company-color-592d381a,rgba(89,45,56,.10))",
+border: "1px solid var(--company-color-7f102b33,rgba(127,16,43,.20))",
 display: "flex",
 justifyContent: "space-between",
 alignItems: "center",
@@ -104,20 +104,20 @@ title="Open Menu"
 >☰</button>
 )}
       <div style={{ flex: 1, textAlign: "center" }}>
-        <div style={{ 
-fontFamily: "'Jameel Noori Nastaleeq', 'Amiri', serif", 
-fontSize: "26px", 
-color: "#ffffff", 
-marginBottom: "6px", 
-textShadow: "0 2px 6px rgba(0,0,0,0.4)" 
+        <div style={{
+fontFamily: "'Jameel Noori Nastaleeq', 'Amiri', serif",
+fontSize: "26px",
+color: "#ffffff",
+marginBottom: "6px",
+textShadow: "0 2px 6px rgba(0,0,0,0.4)"
 }}>
           بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
         </div>
-        <h1 style={{ 
-margin: 0, 
-fontSize: "26px", 
-fontWeight: "900", 
-letterSpacing: "2px", 
+        <h1 style={{
+margin: 0,
+fontSize: "26px",
+fontWeight: "900",
+letterSpacing: "2px",
 color: "#ffffff",
 textTransform: "uppercase",
 fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",

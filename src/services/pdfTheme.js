@@ -1,6 +1,6 @@
 // Shared colors for the portal's printable reports.
-import { getCompany } from './companyBranding.js';
-export const PDF_BANNER = getCompany().primaryColor.slice(1).match(/../g).map(value => parseInt(value, 16) / 255);
+import { reportPrimaryNormalized } from './companyTheme.js';
+export const PDF_BANNER = reportPrimaryNormalized;
 export const PDF_TABLE_HEAD = PDF_BANNER;
 export const PDF_TABLE_SUBHEAD = PDF_BANNER;
 export const PDF_FOOTER = PDF_BANNER;

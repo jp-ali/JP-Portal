@@ -1,3 +1,4 @@
+import { companyHex, companyToneRgb, companyInkRgb, companyTextHex } from './companyTheme.js';
 import { assertExportsAllowed } from './companyBranding.js';
 import { reportColumns, rowValue } from "../domain/customReportSchema.js";
 import { ensureExcelReady } from "./excelLoader.js";
@@ -54,9 +55,9 @@ export async function exportCustomReportExcel(report, rows, marketers = []) {
     if (address.startsWith("!")) continue;
     sheet[address].s = { ...sheet[address].s, alignment: { horizontal: "center", vertical: "top", wrapText: true } };
   }
-  if (sheet.A1) sheet.A1.s.font = { bold: true, color: { rgb: "7A0F2B" } };
+  if (sheet.A1) sheet.A1.s.font = { bold: true, color: { rgb: companyHex() } };
   const dateCell = `${XLSX.utils.encode_col(last)}2`;
-  if (sheet[dateCell]) sheet[dateCell].s = { alignment: { horizontal: "right", vertical: "top" }, font: { color: { rgb: "7A0F2B" } } };
+  if (sheet[dateCell]) sheet[dateCell].s = { alignment: { horizontal: "right", vertical: "top" }, font: { color: { rgb: companyHex() } } };
   const book = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(book, sheet, "Report");
   XLSX.writeFile(book, `${filename(report.title)}_${downloadDate().replaceAll("/", "-")}.xlsx`);
@@ -67,9 +68,9 @@ export async function buildCustomReportPdf(report, rows, marketers = []) {
   const columns = exportColumns(report);
   const pdf = new jsPDF({ orientation: columns.length > 6 ? "landscape" : "portrait", unit: "pt", format: "a4" });
   const width = pdf.internal.pageSize.getWidth();
-  pdf.setFillColor(122, 15, 43);
+  pdf.setFillColor(...companyToneRgb('7a0f2b'));
   pdf.rect(0, 0, width, 70, "F");
-  pdf.setTextColor(255, 255, 255);
+  pdf.setTextColor(...companyInkRgb());
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(16);
   pdf.text(report.title, width / 2, 29, { align: "center" });
@@ -104,14 +105,14 @@ export async function buildCustomReportPdf(report, rows, marketers = []) {
     head: [columns.map((column) => column.label)],
     body,
     theme: "grid",
-    headStyles: { fillColor: [122, 15, 43], textColor: 255, fontStyle: "bold", halign: "center" },
-    alternateRowStyles: { fillColor: [252, 247, 248] },
+    headStyles: { fillColor: companyToneRgb('7a0f2b'), textColor: companyInkRgb(), fontStyle: "bold", halign: "center" },
+    alternateRowStyles: { fillColor: companyToneRgb('fcf7f8') },
     styles: { fontSize: columns.length > 8 ? 6.5 : 8.5, cellPadding: 5, overflow: "linebreak", valign: "top", halign: "center" },
     margin: { left: 22, right: 22, top: 30, bottom: 42 },
     didDrawPage: ({ pageNumber }) => {
       const bottom = pdf.internal.pageSize.getHeight();
-      pdf.setFillColor(122, 15, 43); pdf.rect(0, bottom - 31, width, 31, "F");
-      pdf.setFontSize(8); pdf.setTextColor(255, 255, 255);
+      pdf.setFillColor(...companyToneRgb('7a0f2b')); pdf.rect(0, bottom - 31, width, 31, "F");
+      pdf.setFontSize(8); pdf.setTextColor(...companyInkRgb());
       pdf.text("Developed by Ali Ashfaq", width / 2, bottom - 18, { align: "center" });
       pdf.text(`Page ${pageNumber}`, width - 24, bottom - 18, { align: "right" });
     }

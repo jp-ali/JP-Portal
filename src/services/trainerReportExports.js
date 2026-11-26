@@ -1,3 +1,4 @@
+import { companyHex, companyToneRgb, companyInkRgb, companyTextHex } from './companyTheme.js';
 import { assertExportsAllowed } from './companyBranding.js';
 import { companyName } from './companyBranding.js';
 import { ensureExcelReady } from "./excelLoader.js";
@@ -68,7 +69,7 @@ export async function downloadTrainerExcel(kind, rows, options) {
   for (let r = 0; r < body.length + 3; r += 1) for (let c = 0; c < headers.length; c += 1) {
     const address = XLSX.utils.encode_cell({ r, c });
     const cell = sheet[address] || (sheet[address] = { t: "s", v: "" });
-    cell.s = { fill: { fgColor: { rgb: r < 3 ? "7A0F2B" : r % 2 ? "FAF6F7" : "FFFFFF" } }, font: { bold: r < 3, color: { rgb: r < 3 ? "FFFFFF" : "30262A" } }, alignment: { vertical: "top", wrapText: true } };
+    cell.s = { fill: { fgColor: { rgb: r < 3 ? companyHex() : r % 2 ? "FAF6F7" : "FFFFFF" } }, font: { bold: r < 3, color: { rgb: r < 3 ? companyTextHex() : "30262A" } }, alignment: { vertical: "top", wrapText: true } };
   }
   const book = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(book, sheet, title.slice(0, 31));
@@ -93,21 +94,21 @@ export async function downloadTrainerPDF(kind, rows, options) {
     ...(expenseReport ? {
       foot: [[{ content: "TOTAL (Rs.)", colSpan: amountColumn, styles: { halign: "right" } }, expenseTotal.toFixed(2), ""]],
       showFoot: "lastPage",
-      footStyles: { fillColor: [255, 243, 246], textColor: [122, 15, 43], fontStyle: "bold" }
+      footStyles: { fillColor: companyToneRgb('fff3f6'), textColor: companyToneRgb('7a0f2b'), fontStyle: "bold" }
     } : {}),
     styles: { fontSize: visitReport ? 7 : 8, cellPadding: visitReport ? 4 : 5, overflow: "linebreak", valign: "top" },
     ...(weekly ? { columnStyles: { 0: { cellWidth: 35 }, 1: { cellWidth: 125 }, 2: { cellWidth: 105 }, 3: { cellWidth: 135 } } } : {}),
-    headStyles: { fillColor: [122, 15, 43], textColor: [255, 255, 255] },
-    alternateRowStyles: { fillColor: [250, 246, 247] },
+    headStyles: { fillColor: companyToneRgb('7a0f2b'), textColor: companyInkRgb() },
+    alternateRowStyles: { fillColor: companyToneRgb('faf6f7') },
     margin: { left: 24, right: 24, top: weekly ? 119 : 108, bottom: 52 }
   });
-  if (!body.length) { pdf.setTextColor(80, 70, 75); pdf.setFont("helvetica", "normal"); pdf.setFontSize(10); pdf.text("No records found for the selected filters.", 24, 150); }
+  if (!body.length) { pdf.setTextColor(...companyToneRgb('50464b')); pdf.setFont("helvetica", "normal"); pdf.setFontSize(10); pdf.text("No records found for the selected filters.", 24, 150); }
   const pageCount = pdf.internal.getNumberOfPages();
   for (let page = 1; page <= pageCount; page += 1) {
     pdf.setPage(page);
-    pdf.setFillColor(122, 15, 43);
+    pdf.setFillColor(...companyToneRgb('7a0f2b'));
     pdf.rect(24, 14, pageWidth - 48, 68, "F");
-    pdf.setTextColor(255, 255, 255);
+    pdf.setTextColor(...companyInkRgb());
     pdf.setFont("helvetica", "bold"); pdf.setFontSize(18);
     pdf.text(companyName().toUpperCase(), pageWidth / 2, 39, { align: "center" });
     pdf.setFontSize(11.5); pdf.text(`${title.toUpperCase()} REPORT`, pageWidth / 2, 56, { align: "center" });
@@ -116,14 +117,14 @@ export async function downloadTrainerPDF(kind, rows, options) {
     pdf.text(`Total Records: ${body.length}`, pageWidth / 2, 72, { align: "center" });
     pdf.text("Official Trainer Record", pageWidth - 30, 72, { align: "right" });
     if (weekly) {
-      pdf.setFillColor(255, 243, 246);
+      pdf.setFillColor(...companyToneRgb('fff3f6'));
       pdf.rect(24, 89, pageWidth - 48, 28, "F");
-      pdf.setTextColor(117, 16, 45);
+      pdf.setTextColor(...companyToneRgb('75102d'));
       pdf.setFont("helvetica", "bold"); pdf.setFontSize(9);
       pdf.text(weekly.range, pageWidth / 2, 107, { align: "center" });
-      pdf.setTextColor(255, 255, 255);
+      pdf.setTextColor(...companyInkRgb());
     }
-    pdf.setFillColor(122, 15, 43);
+    pdf.setFillColor(...companyToneRgb('7a0f2b'));
     pdf.rect(24, pageHeight - 37, pageWidth - 48, 28, "F");
     pdf.setFont("helvetica", "bold"); pdf.setFontSize(7.5);
     pdf.text("Developed by Ali Ashfaq", pageWidth / 2, pageHeight - 18, { align: "center" });
