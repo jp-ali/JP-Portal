@@ -1,5 +1,7 @@
 import { DEFAULT_COMPANY, DEFAULT_FEATURES } from '../../shared/company.js';
 import { applyCompanyTheme } from './companyTheme.js';
+import { applyCompanyAppIdentity } from './companyAppIdentity.js';
+import { companyLetters } from '../../shared/companyIdentity.js';
 
 export function companySlugFromPath(path = globalThis.location?.pathname || '/') {
   return /^\/company\/([a-z][a-z0-9-]{1,47})(?:\/|$)/.exec(path)?.[1] || '';
@@ -8,7 +10,7 @@ const storageIdentity = () => companySlugFromPath() || globalThis.location?.host
 let company = DEFAULT_COMPANY;
 export const getCompany = () => company;
 export const companyName = () => company.name;
-export const companyInitials = () => company.name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+export const companyInitials = () => companyLetters(company.name);
 export const featureEnabled = feature => company.features?.[feature] !== false;
 export function assertExportsAllowed() {
   if (!featureEnabled('exports')) throw new Error('Report downloads are disabled for your company.');
@@ -38,19 +40,13 @@ export const companyStorage = {
 export function setCompanyBranding(value) {
   company = { ...value, features: { ...DEFAULT_FEATURES, ...value.features } };
   applyCompanyTheme(company.primaryColor);
+  applyCompanyAppIdentity(company);
   if (globalThis.document) {
     document.title = `${company.name} | School Visit Portal`;
     document.documentElement.dataset.company = company.id;
     document.documentElement.dataset.noExports = String(!featureEnabled('exports'));
-    const manifest = document.querySelector('link[rel="manifest"]');
-    if (manifest && company.id !== 'javed') manifest.href = `/api/company/manifest?company=${encodeURIComponent(company.slug)}`;
     const theme = document.querySelector('meta[name="theme-color"]');
     if (theme) theme.content = company.primaryColor;
-    if (company.id !== 'javed' && !company.logo) {
-      let icon = document.querySelector('link[rel="icon"]');
-      if (!icon) { icon = document.createElement('link'); icon.rel = 'icon'; document.head.append(icon); }
-      icon.href = `/api/company/icon?company=${encodeURIComponent(company.slug)}`;
-    }
   }
 }
 

@@ -1,20 +1,21 @@
 import { Router } from 'express';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { saveCompany } from '../services/companyService.js';
+import { companyManifest, companyIconPng, companyIconSvg } from '../services/companyIcons.js';
 export const companyRoutes = Router();
 companyRoutes.get('/', (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ company: req.company }); });
 companyRoutes.get('/manifest', (req, res) => {
-  const company = req.company;
-  const query = `?company=${encodeURIComponent(company.slug)}`;
-  res.set('Cache-Control', 'no-store').type('application/manifest+json').send(JSON.stringify({
-    id: `/company/${company.slug}/`, name: `${company.name} Portal`, short_name: company.name.slice(0, 20),
-    start_url: `/company/${company.slug}/`, scope: '/', display: 'standalone', background_color: '#faf7f8', theme_color: company.primaryColor,
-    icons: company.logo ? [{ src: company.logo, sizes: 'any', purpose: 'any' }] : [{ src: `/api/company/icon${query}`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
-  }));
+  res.set('Cache-Control', 'no-store').type('application/manifest+json').send(JSON.stringify(companyManifest(req.company)));
 });
 companyRoutes.get('/icon', (req, res) => {
-  const initials = req.company.name.replace(/[^a-zA-Z0-9 ]/g, '').split(/\s+/).slice(0, 2).map(word => word[0] || '').join('').toUpperCase();
-  res.type('image/svg+xml').set('Cache-Control', 'no-store').send(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="${req.company.primaryColor}"/><text x="256" y="300" text-anchor="middle" font-size="170" font-weight="700" font-family="Arial" fill="white">${initials}</text></svg>`);
+  res.type('image/svg+xml').set('Cache-Control', 'no-store').send(companyIconSvg(req.company));
+});
+companyRoutes.get('/icon.png', async (req, res, next) => {
+  try {
+    const size = Number(req.query.size || 192);
+    if (![32, 180, 192, 512].includes(size)) return res.status(400).json({ error: 'Invalid icon size' });
+    res.type('image/png').set('Cache-Control', 'no-cache').send(await companyIconPng(req.company, size));
+  } catch (error) { next(error); }
 });
 companyRoutes.put('/', requireAuth, requireAdmin, async (req, res, next) => {
   try {

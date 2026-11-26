@@ -15,6 +15,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 FROM node:22-bookworm-slim
 ARG REPOSITORY
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 LABEL org.opencontainers.image.source="https://github.com/${REPOSITORY}"
 ENV NODE_ENV=production PORT=3001
 WORKDIR /app
