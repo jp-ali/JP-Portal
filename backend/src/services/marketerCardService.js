@@ -1,3 +1,4 @@
+import { usesDefaultCompanyArtwork } from '../../../shared/company.js';
 import { currentCompany } from './companyContext.js';
 import { readFileSync } from "node:fs";
 import { portalStore } from "../config/portalStore.js";
@@ -6,7 +7,7 @@ import { PAKISTAN_CITY_CATALOG, makeCityId } from "../../../src/domain/catalog.j
 
 const image = `data:image/jpeg;base64,${readFileSync(new URL("../../assets/card-blank-template.jpg", import.meta.url)).toString("base64")}`;
 const companyImage = `data:image/jpeg;base64,${readFileSync(new URL('../../assets/company-card-template.jpg', import.meta.url)).toString('base64')}`;
-export const PUBLISHER_CARD_EMAIL = "info@javedpublishers.com";
+
 export const correctCardAddress = (address) => String(address || "").replace(/\bsanint\b/gi, "Sanat");
 const fields = [
   { id: "depotName", label: "Book depot name", x: 50, y: 14, fontSize: 100, color: "#242424", align: "center", bold: true },
@@ -49,7 +50,7 @@ export function alignMarketerHeaderFields(cardFields = []) {
 export function defaultMarketerCard(marketerId, marketer, now = new Date().toISOString()) {
   return {
     marketerId,
-    image: currentCompany().id === 'javed' ? image : companyImage,
+    image: usesDefaultCompanyArtwork(currentCompany()) ? image : companyImage,
     imageWidth: 1657,
     imageHeight: 949,
     widthMm: 85.6,
@@ -62,7 +63,7 @@ export function defaultMarketerCard(marketerId, marketer, now = new Date().toISO
       phone: marketer.phone || "",
       email: currentCompany().supportEmail || "",
       website: currentCompany().website || "",
-      address: currentCompany().id === "javed" ? "Main Outfall Road, Sanat Nagar, Lahore, Punjab" : ""
+      address: usesDefaultCompanyArtwork(currentCompany()) ? "Main Outfall Road, Sanat Nagar, Lahore, Punjab" : ""
     },
     title: `${marketer.name || "Marketer"} Card`,
     createdAt: now,
@@ -109,6 +110,7 @@ export async function getOrCreateMarketerCard(marketerId) {
     });
   }
   if (!result) return null;
+  const refreshedImage = currentCardArtwork(result.image);
   const cityIds = [...new Set((marketerSnapshot.data().assignedCityIds || []).filter(Boolean))];
   const cityIdsUnchanged = JSON.stringify(cityIds) === JSON.stringify(result.syncedAssignedCityIds);
   const explicitCityChoice = typeof marketerSnapshot.data().showCardCity === "boolean";
@@ -119,6 +121,7 @@ export async function getOrCreateMarketerCard(marketerId) {
       ? result.values?.assignedCity || ""
       : await assignedCityText(cityIds);
   const additions = {};
+  if (refreshedImage !== result.image) additions.image = refreshedImage;
   const updatedFields = alignMarketerHeaderFields(alignLegacyCardFields((result.fields || []).map((field) => field.id === "assignedArea" ? { ...field, id: "assignedCity", label: "City" } : field)));
   if (!updatedFields.some((field) => field.id === "assignedCity")) updatedFields.push({ ...fields.find((field) => field.id === "assignedCity") });
   if (JSON.stringify(updatedFields) !== JSON.stringify(result.fields)) additions.fields = updatedFields;
@@ -140,7 +143,7 @@ export async function getOrCreateTrainerCard(trainerId) {
   const snapshot = await ref.get();
   if (snapshot.exists) {
     if (snapshot.data().deletedAt) return null;
-    const card = snapshot.data();
+    const card = { ...snapshot.data(), image: currentCardArtwork(snapshot.data().image) };
     const values = { ...card.values, name: trainer.name, designation: trainer.designation || "Trainer", phone: trainer.phone || "", email: currentCompany().supportEmail || "" };
     if (JSON.stringify(values) !== JSON.stringify(card.values)) await ref.update({ values, title: `${trainer.name} Card`, updatedAt: new Date().toISOString() });
     return { id: ref.id, ...card, values };
@@ -153,13 +156,13 @@ export async function getOrCreateTrainerCard(trainerId) {
 
 export function defaultAdminCard(now = new Date().toISOString()) {
   const { marketerId, ...card } = defaultMarketerCard("", {
-    name: currentCompany().id === "javed" ? "Muhammad Ali Ashfaq" : currentCompany().adminName,
+    name: usesDefaultCompanyArtwork(currentCompany()) ? "Muhammad Ali Ashfaq" : currentCompany().adminName,
     designation: "Marketing Coordinator",
     phone: currentCompany().supportPhone || "",
     email: currentCompany().supportEmail || ""
   }, now);
   const adminHeader = { depotName: { x: 8.5, y: 24, fontSize: 68, align: "left", bold: false }, name: { x: 8.5, y: 33, fontSize: 58, align: "left", bold: false }, designation: { x: 8.5, y: 41 }, assignedCity: { x: 8.5, y: 47 } };
-  return { ...card, title: "Admin Card", fields: card.fields.map((field) => ({ ...field, ...adminHeader[field.id] })), values: { ...card.values, depotName: currentCompany().id === "javed" ? "Muhammad Ali Ashfaq" : currentCompany().adminName, name: "", assignedCity: "" } };
+  return { ...card, title: "Admin Card", fields: card.fields.map((field) => ({ ...field, ...adminHeader[field.id] })), values: { ...card.values, depotName: usesDefaultCompanyArtwork(currentCompany()) ? "Muhammad Ali Ashfaq" : currentCompany().adminName, name: "", assignedCity: "" } };
 }
 
 export function lockMarketerCard(original, incoming) {
@@ -179,4 +182,8 @@ export function lockMarketerCard(original, incoming) {
       : original.manualCardCity || "",
     title: original.title
   };
+}
+
+export function currentCardArtwork(value) {
+  return value === image && !usesDefaultCompanyArtwork(currentCompany()) ? companyImage : value;
 }

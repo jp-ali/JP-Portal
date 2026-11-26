@@ -1,8 +1,16 @@
 import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_COMPANY, DEFAULT_FEATURES } from '../../shared/company.js';
+import { DEFAULT_COMPANY, DEFAULT_FEATURES, usesDefaultCompanyArtwork } from '../../shared/company.js';
 import { allowedCompanyItem, assertExportsAllowed, companyName, companySlugFromPath, companyStorage, setCompanyBranding, tenantStorageKey } from './companyBranding.js';
 afterEach(() => { setCompanyBranding(DEFAULT_COMPANY); delete globalThis.localStorage; });
+test('renaming the original company changes its visible branding and stops inherited printed Javed artwork', () => {
+  assert.equal(usesDefaultCompanyArtwork(DEFAULT_COMPANY), true);
+  const renamed = { ...DEFAULT_COMPANY, name: 'AFAQ', supportEmail: 'support@afaq.test', books: ['AFAQ Series'] };
+  setCompanyBranding(renamed);
+  assert.equal(companyName(), 'AFAQ');
+  assert.equal(usesDefaultCompanyArtwork(renamed), false);
+  assert.equal(tenantStorageKey('existing-data'), 'existing-data');
+});
 test('company addresses distinguish the owner route and explicit company workspaces', () => {
   assert.equal(companySlugFromPath('/company/afaq/'), 'afaq');
   assert.equal(companySlugFromPath('/company/demo-education/visits'), 'demo-education');

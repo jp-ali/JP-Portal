@@ -4,7 +4,7 @@ import { portalStore } from "../config/portalStore.js";
 import { requireAdmin, requireAuth } from "../middleware/auth.js";
 import { validateCardTemplate } from "./cardTemplateRoutes.js";
 import { convertCardsToCdr } from "../services/cardCdrExport.js";
-import { alignLegacyCardFields, correctCardAddress, defaultAdminCard, getOrCreateMarketerCard, getOrCreateTrainerCard, lockMarketerCard, PUBLISHER_CARD_EMAIL } from "../services/marketerCardService.js";
+import { alignLegacyCardFields, correctCardAddress, defaultAdminCard, getOrCreateMarketerCard, getOrCreateTrainerCard, lockMarketerCard, currentCardArtwork } from "../services/marketerCardService.js";
 
 export const cardRoutes = Router();
 cardRoutes.get("/me", requireAuth, async (request, response, next) => {
@@ -22,7 +22,7 @@ cardRoutes.get("/admin-card", requireAuth, async (_request, response, next) => {
     const ref = portalStore().collection("savedCards").doc("admincard");
     const snapshot = await ref.get();
     if (snapshot.exists && !snapshot.data().deletedAt) {
-      const card = snapshot.data();
+      const card = { ...snapshot.data(), image: currentCardArtwork(snapshot.data().image) };
       const fields = alignLegacyCardFields(card.fields || []);
       const values = { ...card.values, address: correctCardAddress(card.values?.address) };
       const updates = {};
@@ -45,6 +45,7 @@ const summary = (snapshot) => {
 
 export function validateCard(body) {
   const template = validateCardTemplate(body?.template);
+  template.image = currentCardArtwork(template.image);
   const values = body?.values;
   if (!values || typeof values !== "object" || Array.isArray(values)) throw new Error("Card details are required.");
   const cleaned = {};
@@ -107,7 +108,7 @@ cardRoutes.get("/:id", async (request, response, next) => {
       const card = await getOrCreateMarketerCard(snapshot.data().marketerId);
       return card ? response.json({ card }) : response.status(404).json({ error: "Card not found" });
     }
-    const card = snapshot.data();
+    const card = { ...snapshot.data(), image: currentCardArtwork(snapshot.data().image) };
     response.json({ card: { id: snapshot.id, ...card, values: { ...card.values, address: correctCardAddress(card.values?.address) } } });
   } catch (error) { next(error); }
 });

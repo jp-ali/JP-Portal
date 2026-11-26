@@ -1,3 +1,4 @@
+import { usesDefaultCompanyArtwork } from '../../shared/company.js';
 import { assertExportsAllowed } from './companyBranding.js';
 import { companyName, getCompany, companySlugFromPath } from './companyBranding.js';
 import { strToU8, zipSync } from "fflate";
@@ -15,14 +16,14 @@ export const defaultCardFields = [
 ];
 
 export const defaultCardValues = {
-  depotName: getCompany().id === "javed" ? "Muhammad Ali Ashfaq" : companyName(),
+  depotName: companyName(),
   name: "",
   designation: "Marketing Coordinator",
   phone: getCompany().supportPhone,
   phone2: "",
   email: getCompany().supportEmail,
   website: getCompany().website,
-  address: getCompany().id === "javed" ? "Main Outfall Road, Sanat Nagar, Lahore, Punjab" : ""
+  address: usesDefaultCompanyArtwork(getCompany()) ? "Main Outfall Road, Sanat Nagar, Lahore, Punjab" : ""
 };
 const marketerCardEmail = () => getCompany().supportEmail;
 

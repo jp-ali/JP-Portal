@@ -2,14 +2,14 @@ import { isIP } from 'node:net';
 import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { postgresPool } from '../config/postgres.js';
-import { DEFAULT_COMPANY, DEFAULT_FEATURES, FEATURE_LABELS } from '../../../shared/company.js';
+import { DEFAULT_COMPANY, DEFAULT_FEATURES, FEATURE_LABELS, usesDefaultCompanyArtwork } from '../../../shared/company.js';
 import { companyContext } from './companyContext.js';
 
 export const companyError = (message, status = 400) => Object.assign(new Error(message), { status });
 const slugPattern = /^[a-z][a-z0-9-]{1,47}$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function publicCompany(row) {
-  const defaults = row.id === 'javed' ? DEFAULT_COMPANY : { ...DEFAULT_COMPANY, books: [], supportEmail: '', supportPhone: '', website: '', logo: '', banner: '' };
+  const defaults = usesDefaultCompanyArtwork(row) ? DEFAULT_COMPANY : { ...DEFAULT_COMPANY, books: [], supportEmail: '', supportPhone: '', website: '', logo: '', banner: '' };
   return { ...defaults, ...row.settings, id: row.id, slug: row.slug, name: row.name, active: row.active,
     adminEmail: row.admin_email, adminName: row.admin_name, features: { ...DEFAULT_FEATURES, ...row.settings?.features } };
 }
@@ -55,7 +55,7 @@ export function companyInput(input, previous) {
   const old = previous?.settings || {};
   const primaryColor = input.primaryColor ?? old.primaryColor ?? DEFAULT_COMPANY.primaryColor;
   if (!/^#[0-9a-f]{6}$/i.test(primaryColor)) throw companyError('Choose a valid brand color');
-  const books = input.books ?? old.books ?? (previous?.id === 'javed' ? DEFAULT_COMPANY.books : []);
+  const books = input.books ?? old.books ?? (usesDefaultCompanyArtwork({ ...previous, name }) ? DEFAULT_COMPANY.books : []);
   if (!Array.isArray(books) || books.length > 150 || books.some(book => typeof book !== 'string' || !book.trim() || book.length > 100)) throw companyError('Use up to 150 book / series names, each under 100 characters');
   const features = { ...DEFAULT_FEATURES, ...old.features };
   if (input.features !== undefined) {
@@ -67,7 +67,7 @@ export function companyInput(input, previous) {
   }
   const settings = { primaryColor, features, books: [...new Set(books.map(book => book.trim()))] };
   for (const key of ['supportEmail', 'supportPhone', 'website']) {
-    settings[key] = String(input[key] ?? old[key] ?? (previous?.id === 'javed' ? DEFAULT_COMPANY[key] : '')).trim();
+    settings[key] = String(input[key] ?? old[key] ?? (usesDefaultCompanyArtwork({ ...previous, name }) ? DEFAULT_COMPANY[key] : '')).trim();
     if (settings[key].length > 200) throw companyError('Contact details are too long');
   }
   settings.logo = image(input.logo ?? old.logo, 'Logo');

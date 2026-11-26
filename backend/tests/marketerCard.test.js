@@ -2,6 +2,25 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { alignLegacyCardFields, alignMarketerHeaderFields, defaultAdminCard, defaultMarketerCard, lockMarketerCard, syncMarketerCard } from "../src/services/marketerCardService.js";
 import { validateCard } from "../src/routes/cardRoutes.js";
+import { withCompany } from '../src/services/companyContext.js';
+import { publicCompany } from '../src/services/companyService.js';
+import { DEFAULT_COMPANY } from '../../shared/company.js';
+
+test('renaming the original workspace removes inherited Javed artwork and contacts without changing its data identity', () => {
+  const original = defaultMarketerCard('original', { name: 'Team Member' });
+  const renamed = publicCompany({ id: 'javed', slug: 'javed', name: 'AFAQ', settings: {}, active: true, admin_name: 'AFAQ Admin', admin_email: 'admin@afaq.test' });
+  assert.equal(renamed.supportEmail, '');
+  assert.equal(renamed.website, '');
+  assert.deepEqual(renamed.books, []);
+  withCompany({ ...DEFAULT_COMPANY, ...renamed, supportEmail: 'support@afaq.test' }, () => {
+    const card = defaultMarketerCard('test', { name: 'Team Member' });
+    assert.equal(card.values.depotName, 'AFAQ');
+    assert.equal(card.values.email, 'support@afaq.test');
+    assert.equal(card.values.address, '');
+    assert.notEqual(card.image, original.image);
+    assert.equal(validateCard({ template: original, values: original.values }).image, card.image);
+  });
+});
 
 test("new marketer card uses the default artwork and marketer contact details", () => {
   const card = defaultMarketerCard("marketer123", { name: "Ali", phone: "+923001234567", email: "ali@example.com", designation: "Sales Executive" });

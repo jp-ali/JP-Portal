@@ -1,3 +1,4 @@
+import { usesDefaultCompanyArtwork } from '../../shared/company.js';
 import { companyName, getCompany } from '../services/companyBranding.js';
 import React, { useEffect } from "react";
 import loginReferencePanel from "../assets/login-reference-panel.webp";
@@ -28,7 +29,7 @@ export default function LoginPage({ context }) {
     <style>{loginCss}</style>
     <div className="login-mobile-decor" aria-hidden="true">{renderBackgroundStationary()}</div>
     <section className="login-art-panel" aria-label={companyName()}>
-      {company.banner || company.id === "javed" ? <img className="login-reference-art" src={company.banner || loginReferencePanel} alt={`${companyName()} books and series`} loading="lazy" decoding="async" /> : <div className="company-login-placeholder"><h2>{companyName()}</h2><p>School Visit & Field Team Portal</p></div>}
+      {company.banner || usesDefaultCompanyArtwork(company) ? <img className="login-reference-art" src={company.banner || loginReferencePanel} alt={`${companyName()} books and series`} loading="lazy" decoding="async" /> : <div className="company-login-placeholder"><h2>{companyName()}</h2><p>School Visit & Field Team Portal</p></div>}
     </section>
     <main className="login-form-panel">
       <div className="login-card">

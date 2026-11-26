@@ -12,6 +12,10 @@ export const DEFAULT_COMPANY = {
   supportPhone: '+92-3068482000', website: 'javedpublishers.com', books: ['maxford', 'vintage', 'canon', 'Marshall', 'stemford'],
   features: DEFAULT_FEATURES, domains: [], adminEmail: '', adminName: 'Administrator'
 };
+// Legacy pictures contain printed branding; never reuse them after a rename.
+export function usesDefaultCompanyArtwork(company) {
+  return company?.id === DEFAULT_COMPANY_ID && String(company.name || '').trim().toLowerCase() === DEFAULT_COMPANY.name.toLowerCase();
+}
 export function collectionFeature(path) {
   const root = String(path).split('/')[0].toLowerCase();
   if (root.startsWith('trainer_') || root === 'trainers') {
