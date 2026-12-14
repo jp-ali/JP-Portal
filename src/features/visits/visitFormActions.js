@@ -1,4 +1,5 @@
 import { showNotice as alert } from "../../ui/confirmDialog.js";
+import { sampleSelectionText } from '../../domain/sampleOptions.js';
 import { addDoc, collection, doc, serverTimestamp, setDoc } from "../../services/dataGateway.js";
 import { db } from "../../services/dataGateway.js";
 import { makeSchoolVisitDetails } from "../../domain/schoolVisitDetails.js";
@@ -323,15 +324,26 @@ alert("Error submitting report: " + err.message);
 }
 setLoading(false);
 };
-const handleSubmitSample = async (e) => {
+const handleSubmitSample = async (e, selection = null) => {
 e.preventDefault();
+if (selection && (!selection.school || !selection.series || !selection.className || !selection.subject)) {
+alert("Select a visited school, series, class and subject.");
+return false;
+}
 setSampleLoading(true);
 try {
 await addDoc(collection(db, "samples"), {
 schoolName: sampleSchoolName,
 principalName: samplePrincipalName,
 phone: samplePhone,
-sampleDetails: sampleDetailsText,
+sampleDetails: selection ? sampleSelectionText(selection) : sampleDetailsText,
+...(selection ? {
+schoolId: selection.school.schoolId || "",
+cityId: selection.school.cityId || "", cityName: selection.school.cityName || "",
+areaId: selection.school.areaId || "", areaName: selection.school.areaName || "",
+session: selection.school.session || "", branches: selection.school.branches || "", strength: selection.school.strength || "",
+series: selection.series, className: selection.className, subject: selection.subject
+} : {}),
 marketerEmail: user.email,
 createdAt: serverTimestamp()
 });
@@ -341,10 +353,13 @@ setSamplePrincipalName("");
 setSamplePhone("");
 setSampleDetailsText("");
 fetchMarketerSamples(user.email, true);
+setSampleLoading(false);
+return true;
 } catch (err) {
 alert("Error submitting sample: " + err.message);
 }
 setSampleLoading(false);
+return false;
 };
 return { openAddVisit, selectVisitArea, toggleVisitSchool, startCamera, stopCamera, capturePhoto, capturePhotoFromFile, retakePhoto, handleSubmitVisit, handleSubmitSample };
 }
